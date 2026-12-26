@@ -1,0 +1,41 @@
+name: Check links
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1" # every Monday
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check links in README
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --max-retries 3
+            --accept 200,206,429
+            --exclude "img.shields.io"
+            --exclude "reddit.com"
+            README.md CONTRIBUTING.md
+          fail: ${{ github.event_name != 'schedule' }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Open an issue when the weekly check finds broken links
+        if: github.event_name == 'schedule' && steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v6
+        with:
+          title: Weekly link check found broken links
+          content-filepath: ./lychee/out.md
+          labels: maintenance

@@ -1,0 +1,26 @@
+name: Report a problem
+description: A project is dead, archived, changed license, or a link is broken.
+title: "Problem: "
+labels: ["maintenance"]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: Which app?
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong?
+      options:
+        - The project is archived or no longer maintained
+        - The license changed
+        - The link is broken
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details and a link that shows it

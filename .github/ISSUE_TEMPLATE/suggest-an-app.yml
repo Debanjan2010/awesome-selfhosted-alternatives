@@ -1,0 +1,25 @@
+name: Suggest an app
+description: Recommend a self-hosted alternative that is missing from the list.
+title: "Add: "
+labels: ["suggestion"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub repository
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: input
+    id: replaces
+    attributes:
+      label: Which paid service does it replace?
+      placeholder: Google Photos, Notion, Zapier...
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it one of the best options?
+    validations:
+      required: true
